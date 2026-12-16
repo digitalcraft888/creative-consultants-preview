@@ -1601,3 +1601,15 @@ html body .foot .btn-acc,html body .foot .btn{background:#FFFFFF!important;color
 html body .foot .btn-acc:hover,html body .foot .btn:hover{background:#EBEBEB!important;color:#0A0A0A!important;border-color:#EBEBEB!important}
 html body .rbtn,html body .rv2__nav button{background:#FFFFFF!important;color:#0A0A0A!important}
 html body .rbtn:hover,html body .rv2__nav button:hover{background:#EBEBEB!important}
+/* ===== FINAL button system: one source of truth via variables ===== */
+html body .btn{--bb:#0A0A0A;--bf:#FFFFFF;--bd:#0A0A0A;--bc:#FFFFFF;--ba:#0A0A0A}
+html body .btn:hover{--bb:#2B2B2B;--bd:#2B2B2B}
+html body .btn.btn-ghost{--bb:transparent;--bf:#0A0A0A;--bd:#0A0A0A;--bc:#0A0A0A;--ba:#FFFFFF}
+html body .btn.btn-ghost:hover{--bb:#0A0A0A;--bf:#FFFFFF;--bd:#0A0A0A;--bc:#FFFFFF;--ba:#0A0A0A}
+html body :is(.hs,.cb,.foot,.reviews) .btn{--bb:#FFFFFF;--bf:#0A0A0A;--bd:#FFFFFF;--bc:#0A0A0A;--ba:#FFFFFF}
+html body :is(.hs,.cb,.foot,.reviews) .btn:hover{--bb:#EBEBEB;--bd:#EBEBEB}
+html body :is(.hs,.cb,.foot,.reviews) .btn.btn-ghost{--bb:transparent;--bf:#FFFFFF;--bd:rgba(255,255,255,.7);--bc:#FFFFFF;--ba:#0A0A0A}
+html body :is(.hs,.cb,.foot,.reviews) .btn.btn-ghost:hover{--bb:#FFFFFF;--bf:#0A0A0A;--bd:#FFFFFF;--bc:#0A0A0A;--ba:#FFFFFF}
+html body .btn.btn.btn,html body .btn.btn.btn:hover{background:var(--bb)!important;color:var(--bf)!important;border-color:var(--bd)!important}
+html body .btn.btn.btn .ar.ar,html body .btn.btn.btn:hover .ar.ar{background:var(--bc)!important;color:var(--ba)!important}
+html body .btn.btn.btn .ar.ar svg,html body .btn.btn.btn:hover .ar.ar svg{stroke:var(--ba)!important;fill:none!important}
