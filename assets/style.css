@@ -1588,3 +1588,16 @@ summary{font-family:'DM Sans',system-ui,sans-serif;font-weight:500;letter-spacin
 .cb h2{font-size:clamp(1.75rem,2.6vw,2.2rem)!important}
 .phead h1,.phead h1 .rise{color:#0A0A0A!important}
 .phead .lede{color:#2B2B2B}
+/* final: kill leftover grey button fills from older layers (higher specificity) */
+html body .nav .btn,html body .nav.over .btn,html body .nav.over .btn-dark,html body header .btn-dark,html body .btn.btn-dark{background:#0A0A0A!important;color:#FFFFFF!important;border-color:#0A0A0A!important}
+html body .nav .btn:hover,html body .nav.over .btn-dark:hover,html body .btn.btn-dark:hover{background:#2B2B2B!important;border-color:#2B2B2B!important;color:#FFFFFF!important}
+html body .nav .btn .ar,html body .nav.over .btn-dark .ar,html body .btn.btn-dark .ar{background:#FFFFFF!important}
+html body .nav .btn .ar svg,html body .btn.btn-dark .ar svg{stroke:#0A0A0A!important;color:#0A0A0A!important}
+html body .hs .btn.btn-dark,html body .cb .btn.btn-dark{background:#FFFFFF!important;color:#0A0A0A!important;border-color:#FFFFFF!important}
+html body .hs .btn.btn-dark .ar,html body .cb .btn.btn-dark .ar{background:#0A0A0A!important}
+html body .hs .btn.btn-dark .ar svg,html body .cb .btn.btn-dark .ar svg{stroke:#FFFFFF!important;color:#FFFFFF!important}
+html body .hs .btn.btn-dark:hover,html body .cb .btn.btn-dark:hover{background:#EBEBEB!important;color:#0A0A0A!important;border-color:#EBEBEB!important}
+html body .foot .btn-acc,html body .foot .btn{background:#FFFFFF!important;color:#0A0A0A!important;border-color:#FFFFFF!important}
+html body .foot .btn-acc:hover,html body .foot .btn:hover{background:#EBEBEB!important;color:#0A0A0A!important;border-color:#EBEBEB!important}
+html body .rbtn,html body .rv2__nav button{background:#FFFFFF!important;color:#0A0A0A!important}
+html body .rbtn:hover,html body .rv2__nav button:hover{background:#EBEBEB!important}
