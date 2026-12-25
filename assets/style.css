@@ -1720,3 +1720,8 @@ html body :is(.pl__c,.chip):not([aria-pressed="true"]):not(.on):hover{background
 html body :is(.pl__c,.chip):not([aria-pressed="true"]):not(.on){border-color:#B9CFC5!important}
 html body :is(.pl__c[aria-pressed="true"],.chip.on){background:#15392F!important;border-color:#15392F!important;color:#FFFFFF!important}
 html body :is(.pl__c,.chip):not([aria-pressed="true"]):not(.on):hover{border-color:#15392F!important}
+/* Footer stays black */
+html body footer.foot,html body .foot{background:#0A0A0A!important}
+html body .foot .foot__bg::before{background:linear-gradient(180deg,rgba(10,10,10,.55),#0A0A0A 82%)!important}
+html body .foot .legal{background:rgba(10,10,10,.92)!important}
+html body .foot .ft__word{background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.05) 60%,rgba(255,255,255,0) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
