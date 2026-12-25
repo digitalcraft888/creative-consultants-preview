@@ -1727,3 +1727,5 @@ html body .foot .legal{background:rgba(10,10,10,.92)!important}
 html body .foot .ft__word{background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.05) 60%,rgba(255,255,255,0) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
 /* Large footer word in green on the black footer */
 html body .foot .ft__word{background:linear-gradient(180deg,rgba(47,101,82,.78) 0%,rgba(47,101,82,.34) 60%,rgba(47,101,82,0) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+/* Breathing room between the stats row and the button under it */
+.ab2__stats+.btn{margin-top:clamp(28px,3.5vw,44px)}
