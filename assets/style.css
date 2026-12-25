@@ -1729,3 +1729,19 @@ html body .foot .ft__word{background:linear-gradient(180deg,rgba(255,255,255,.14
 html body .foot .ft__word{background:linear-gradient(180deg,rgba(47,101,82,.78) 0%,rgba(47,101,82,.34) 60%,rgba(47,101,82,0) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
 /* Breathing room between the stats row and the button under it */
 .ab2__stats+.btn{margin-top:clamp(28px,3.5vw,44px)}
+/* Process section: light tint with white step cards */
+html body .pstrip{background-color:#EFF4F1!important;background-image:none!important;color:#0A0A0A}
+html body .pstrip h2,html body .pstrip h3{color:#0A0A0A!important}
+html body .pstrip h2 em{color:#2F6552!important}
+html body .pstrip .eyebrow{color:#2F6552!important}
+html body .pstrip .eyebrow i{background:#2F6552!important}
+html body .pstrip .link-arrow{color:#15392F!important;border-color:#15392F!important}
+html body .pstrip .link-arrow:hover{color:#2F6552!important;border-color:#2F6552!important}
+html body .pstrip .ps__media figcaption{color:#2B2B2B}
+html body .pstrip .ps__media img{filter:none}
+html body .pstrip .ps{gap:14px}
+html body .pstrip .ps__i.ps__i{background:#FFFFFF;border:1px solid #D6E2DC!important;border-radius:16px;padding:26px 24px 28px!important;transition:border-color .35s,box-shadow .35s,opacity .6s,transform .5s var(--ease)}
+html body .pstrip .ps__i.ps__i:hover{border-color:#15392F!important;box-shadow:0 14px 34px rgba(21,57,47,.10)}
+html body .pstrip .ps__i span{width:46px;height:46px;border-radius:50%;background:#15392F;color:#FFFFFF!important;-webkit-text-stroke:0!important;display:grid;place-items:center;font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:.04em;margin-bottom:22px}
+html body .pstrip .ps__i p{color:#2B2B2B!important}
+html body .pstrip .ps{border:0!important}html body .pstrip .ps::before{display:none}
