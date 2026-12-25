@@ -1685,3 +1685,38 @@ html body .mbar a+a{background:#15392F!important;color:#FFFFFF!important;border:
 .foot h2 em,.cta h2 em,.reviews h2 em,.pstrip h2 em,.price--pro em,.hs__h em{color:#B9CFC5!important}
 /* Header is solid white on the home page too, so keep the menu lines dark */
 body.home .nav.over .burger span{background:#15392F!important}
+
+/* ===== One hover system (emerald theme). Keep this block last. ===== */
+/* Buttons: solid on light ground */
+html body .btn.btn.btn.btn{--bb:#15392F;--bf:#FFFFFF;--bd:#15392F;--bc:#FFFFFF;--ba:#15392F}
+html body .btn.btn.btn.btn:hover{--bb:#2F6552;--bd:#2F6552}
+/* Outline on light ground */
+html body .btn.btn.btn.btn-ghost{--bb:transparent;--bf:#0A0A0A;--bd:#15392F;--bc:#15392F;--ba:#FFFFFF}
+html body .btn.btn.btn.btn-ghost:hover{--bb:#15392F;--bf:#FFFFFF;--bd:#15392F;--bc:#FFFFFF;--ba:#15392F}
+/* Solid on dark ground or photo */
+html body :is(.hs,.cb,.foot,.reviews,.phead--img,.price--pro) .btn.btn.btn.btn{--bb:#FFFFFF;--bf:#0A0A0A;--bd:#FFFFFF;--bc:#15392F;--ba:#FFFFFF}
+html body :is(.hs,.cb,.foot,.reviews,.phead--img,.price--pro) .btn.btn.btn.btn:hover{--bb:#EFF4F1;--bd:#EFF4F1}
+/* Outline on dark ground or photo */
+html body :is(.hs,.cb,.foot,.reviews,.phead--img,.price--pro) .btn.btn.btn.btn-ghost{--bb:transparent;--bf:#FFFFFF;--bd:rgba(255,255,255,.7);--bc:#FFFFFF;--ba:#15392F}
+html body :is(.hs,.cb,.foot,.reviews,.phead--img,.price--pro) .btn.btn.btn.btn-ghost:hover{--bb:#FFFFFF;--bf:#0A0A0A;--bd:#FFFFFF;--bc:#15392F;--ba:#FFFFFF}
+html body .btn.btn.btn.btn,html body .btn.btn.btn.btn:hover{background:var(--bb)!important;color:var(--bf)!important;border-color:var(--bd)!important}
+html body .btn.btn.btn.btn .ar.ar{background:var(--bc)!important;color:var(--ba)!important}
+html body .btn.btn.btn.btn .ar.ar svg,html body .btn.btn.btn.btn .ar.ar svg *{stroke:var(--ba)!important;fill:none!important}
+
+/* Text links on light ground */
+html body :is(.nav__links a,summary,.mail,.link-arrow,.ann__tel,.ann__x):hover{color:#2F6552!important;border-color:#2F6552!important}
+/* Text links on dark ground or photo */
+html body :is(.foot,.cb,.hs,.reviews) :is(.ft li a,.mail,.foot__mail,.totop,.legal a,.cb__t,.hs__bar a):hover,
+html body :is(.foot,.cb,.hs__bar) a:not(.btn):not(.soc__a):not(.cb__wa):hover{color:#B9CFC5!important;border-color:#B9CFC5!important}
+/* Round controls */
+html body .soc__a.soc__a:hover{background:#15392F!important;border-color:#15392F!important;color:#FFFFFF!important}
+html body .foot .soc__a.soc__a:hover{background:#FFFFFF!important;border-color:#FFFFFF!important;color:#15392F!important}
+html body .foot .totop:hover span{background:#FFFFFF!important;border-color:#FFFFFF!important;color:#15392F!important}
+html body :is(.hs__a,.rv2__nav button):hover{background:#FFFFFF!important;border-color:#FFFFFF!important;color:#15392F!important}
+html body :is(.hs__a,.rv2__nav button):hover svg{stroke:#15392F!important}
+/* Choice chips */
+html body :is(.pl__c,.chip):not([aria-pressed="true"]):not(.on):hover{background:#EFF4F1!important;border-color:#15392F!important;color:#15392F!important}
+/* Choice chips: same outline and selected colour everywhere */
+html body :is(.pl__c,.chip):not([aria-pressed="true"]):not(.on){border-color:#B9CFC5!important}
+html body :is(.pl__c[aria-pressed="true"],.chip.on){background:#15392F!important;border-color:#15392F!important;color:#FFFFFF!important}
+html body :is(.pl__c,.chip):not([aria-pressed="true"]):not(.on):hover{border-color:#15392F!important}
