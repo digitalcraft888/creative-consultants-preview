@@ -482,3 +482,18 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 .slide{transition:none}
 .slide.on{animation:sheet-in .45s ease}
 @keyframes sheet-in{from{opacity:0}}
+/* phones: title, then images, then buttons */
+@media(max-width:760px){
+  .slide{display:flex;flex-direction:column;min-height:0;padding:32px 0 48px}
+  .slide__tx{display:contents}
+  .slide__tx>canvas.fx{display:none}
+  .slide__tx>*{padding-inline:var(--gut)}
+  .slide__tx>.eyebrow{margin:0 0 14px}
+  .dwg{order:1;display:block;padding:22px 16px 0}
+  .dwg .dim,.dwg .tblock{display:none}
+  .slide__tx>.btns{order:2;margin-top:18px}
+  .pair{grid-auto-flow:column;gap:10px}
+  .sheet{padding:5px}
+  .sheet div{flex:none;min-height:0;height:250px}
+  .sheet figcaption{font-size:10px;flex-wrap:wrap;gap:0 8px}
+}
