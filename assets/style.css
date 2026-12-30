@@ -986,3 +986,4 @@ a.link[href*="wa.me"]:hover{color:#1F7A46}
 /* hero pair: keep the arched headboard in view; both stages share one crop */
 .hero--one .sheet img{object-position:64% 50%}
 @media(max-width:760px){.hero--one .sheet>div{min-height:0;height:auto;flex:none;aspect-ratio:4/5}}
+.foot .foot__btns a.btn[href*="wa.me"]:hover,.foot .foot__btns a.btn[href*="wa.me"]:focus-visible{background:#1F7A46;border-color:#1F7A46;color:#fff}
