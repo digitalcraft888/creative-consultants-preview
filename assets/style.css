@@ -969,3 +969,5 @@ a.link[href*="wa.me"]:hover{color:#1F7A46}
 .ideas-band .ideas li{border-color:transparent;box-shadow:0 24px 40px -24px rgba(0,0,0,.6)}
 .ideas-band .ideas h3{color:var(--head)}
 .ideas-band .ideas p{color:var(--mut)}
+
+.foot__tb .yr{font-style:normal}

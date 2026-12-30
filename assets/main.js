@@ -6,6 +6,9 @@
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
     if(h.indexOf('tel:')===0)track('click_call');else if(h.indexOf('wa.me/91')>-1)track('click_whatsapp');else if(h.indexOf('mailto:')===0)track('click_email')},true);
 
+  /* footer year follows the calendar; the number in the page is the fallback */
+  $$('.yr').forEach(function(y){y.textContent=new Date().getFullYear()});
+
   var d=$('.drawer'),b=$('.burger');
   if(b){var open=function(o){var was=d.classList.contains('on');d.classList.toggle('on',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';
       if(o)setTimeout(function(){$('.x',d).focus({preventScroll:true})},60);else if(was)b.focus({preventScroll:true})};
