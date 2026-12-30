@@ -34,7 +34,7 @@
     c.lineWidth=1;c.globalAlpha=w>560?1:.6;
     for(var i=0;i<L.length&&left>0;i++){
       var p=L[i][0], n=Math.min(p.length-1,left); left-=n;
-      c.strokeStyle=L[i][1]?'rgba(224,70,31,.3)':'rgba(27,48,110,.17)';
+      c.strokeStyle=L[i][1]?'rgba(224,70,31,.3)':'rgba(52,55,61,.17)';
       c.beginPath();var a=pr(p[0]);c.moveTo(a[0],a[1]);
       for(var k=1;k<=n;k++){a=pr(p[k]);c.lineTo(a[0],a[1])}
       c.stroke();
@@ -43,7 +43,7 @@
 
   function floor(c,w,h,t,o){
     var fh=Math.min(h*.6,320), hz=h-fh, vx=w/2+(still?0:mx*70), run=still?0:(t/2400)%1, i;
-    var rgb=o.tint?'27,48,110':'255,255,255', k=o.tint?.62:1;
+    var rgb=o.tint?'52,55,61':'255,255,255', k=o.tint?.62:1;
     c.lineWidth=1;
     var fade=c.createLinearGradient(0,hz,0,h);fade.addColorStop(0,'rgba('+rgb+',0)');fade.addColorStop(1,'rgba('+rgb+','+.16*k+')');
     c.strokeStyle=fade;
