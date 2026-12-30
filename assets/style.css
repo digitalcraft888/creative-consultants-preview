@@ -390,18 +390,6 @@ h3{font-size:1.05rem;line-height:1.3}
 .trust li+li{border-left:var(--rule)}
 
 /* schedule of spaces */
-.sched{border:var(--rule);background:var(--card)}
-.sched a{display:grid;grid-template-columns:80px 220px 1fr 40px;gap:24px;align-items:center;padding:16px 24px;transition:background .25s}
-.sched li+li{border-top:var(--rule)}
-.sched a:hover{background:var(--night);color:var(--on-d)}
-.sched a:hover h3{color:var(--on-d)}.sched a:hover p{color:var(--mut-d)}
-.sched .n{font-weight:700;font-stretch:118%;color:var(--acc-d)}
-.sched a:hover .n{color:var(--acc-on-d)}
-.sched .ph{aspect-ratio:16/10;padding:4px}
-.sched .ph em{display:none}
-.sched h3{font-size:1.2rem}
-.sched p{color:var(--mut);font-size:15.5px;margin-top:4px}
-.sched .go{font-size:22px;text-align:right}
 
 /* process: blueprint */
 .blue{background:var(--blue);border-block:var(--rule);color:var(--on-d)}
@@ -445,9 +433,6 @@ h3{font-size:1.05rem;line-height:1.3}
   .dwg{padding:18px 16px 48px}
   .pair{grid-auto-flow:row}.sheet div{min-height:220px}
   .tblock span{padding:6px 8px;font-size:11px}.tblock b{font-size:12px}
-  .sched a{grid-template-columns:96px 1fr;gap:14px;padding:14px}
-  .sched .n,.sched .go{display:none}
-  .sched h3{font-size:.95rem}.sched p{font-size:13.5px}
 }
 .on-dark .btn--o{background:transparent;border-color:rgba(250,250,247,.65);color:var(--on-d)}
 .on-dark .btn:hover{background:var(--on-d);border-color:var(--on-d);color:var(--night)}
@@ -581,3 +566,26 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
   .blue .steps li:last-child{padding-bottom:0}
   .blue .steps li:last-child::after{display:none}
 }
+
+/* space types: drawing cards, one click target each, with shortcuts underneath */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.plans>li{position:relative;display:flex;flex-direction:column;background:var(--card);border:var(--rule);padding:14px 14px 18px;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.plans>li>.n{position:absolute;top:14px;left:14px;z-index:1;background:var(--card);color:var(--acc-d);font-weight:700;font-stretch:118%;font-size:14px;padding:8px 12px;border-right:var(--rule);border-bottom:var(--rule)}
+.plans .ph{aspect-ratio:4/3;margin:0;padding:0;border:0}
+.plans .ph em{display:none}
+.plans h3{margin:18px 4px 0;font-size:1.1rem}
+.plans h3 a{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.plans h3 a::after{content:"";position:absolute;inset:0}
+.plans .go{font-size:20px;line-height:1;transition:transform .25s}
+.plans p{margin:8px 4px 16px;color:var(--mut);font-size:16px}
+.plans ul{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin:auto 4px 0;padding-top:14px;border-top:1px solid var(--line)}
+.plans ul a{display:block;padding:6px 10px;border:1px solid var(--line);font-size:13px}
+.plans ul a:hover{background:var(--acc-d);border-color:var(--acc-d);color:#fff}
+.plans>li:hover,.plans>li:focus-within{background:var(--night);color:var(--on-d);transform:translateY(-4px);box-shadow:8px 8px 0 rgba(20,33,61,.14)}
+.plans>li:hover h3,.plans>li:focus-within h3{color:var(--on-d)}
+.plans>li:hover p,.plans>li:focus-within p{color:var(--mut-d)}
+.plans>li:hover .go{transform:translateX(5px);color:var(--acc-on-d)}
+.plans>li:hover ul,.plans>li:focus-within ul{border-color:rgba(255,255,255,.25)}
+.plans>li:hover ul a,.plans>li:focus-within ul a{border-color:rgba(255,255,255,.4)}
+@media(max-width:1020px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.plans{grid-template-columns:1fr;gap:16px}.plans .ph{aspect-ratio:16/10}}
