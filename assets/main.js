@@ -85,9 +85,9 @@
   /* planner */
   var plan=$('#plan');
   if(plan){var steps=$$('fieldset',plan),at=0,lab=$('#stepN'),back=$('#pBack'),next=$('#pNext');
-    var show=function(n){at=Math.max(0,Math.min(n,steps.length-1));steps.forEach(function(s,k){s.classList.toggle('on',k===at)});lab.textContent='Step '+(at+1)+' of '+steps.length;back.style.visibility=at?'visible':'hidden';next.style.visibility=at<steps.length-1?'visible':'hidden'};
+    var show=function(n){at=Math.max(0,Math.min(n,steps.length-1));steps.forEach(function(s,k){s.classList.toggle('on',k===at)});lab.textContent='Step '+(at+1)+' of '+steps.length;$('#pBar').style.width=(at+1)/steps.length*100+'%';next.textContent=$('input:checked',steps[at])?'Next':'Skip';back.style.visibility=at?'visible':'hidden';next.style.visibility=at<steps.length-1?'visible':'hidden'};
     back.onclick=function(){show(at-1)};next.onclick=function(){show(at+1)};show(0);
-    var upd=function(){var q=[],m='Hi Creative Consultants, I would like to discuss an interior project.';
+    var upd=function(){plan.classList.toggle('has',!!$('input:checked',plan));next.textContent=$('input:checked',steps[at])?'Next':'Skip';var q=[],m='Hi Creative Consultants, I would like to discuss an interior project.';
       [['type','Space'],['help','Help needed'],['budget','Budget'],['start','Start']].forEach(function(p){var c=$('input[name='+p[0]+']:checked',plan);if(c){q.push(p[0]+'='+encodeURIComponent(c.value));m+='\n'+p[1]+': '+c.value}});
       $('#pForm').href='contact.html'+(q.length?'?'+q.join('&'):'')+'#enquiry';$('#pWa').href=WA+encodeURIComponent(m)};
     plan.addEventListener('change',function(e){upd();if(matchMedia('(max-width:760px)').matches&&at<steps.length-1)setTimeout(function(){show(at+1)},220)});

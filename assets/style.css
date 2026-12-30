@@ -303,8 +303,6 @@ a.card:hover h3{color:var(--acc-d)}
   .foot__g{grid-template-columns:1fr}
   .plan fieldset{display:none;border:0}
   .plan fieldset.on{display:block}
-  .plan__m{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:14px;color:var(--mut)}
-  .plan__m button{min-height:48px;padding:0 20px;border:1px solid var(--line);border-radius:0;color:var(--head);font-weight:500}
   .wa{display:none}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:9px 12px;background:var(--card);border-top:1px solid var(--line)}
   .mbar a{display:grid;place-items:center;min-height:48px;border-radius:0;font-weight:500;background:var(--night);color:var(--on-d)}
@@ -896,3 +894,29 @@ section div.chips a:hover{background:var(--night);color:var(--on-d)}
 .itile .ico,.items li .ico,.feats .ico{stroke:currentColor}
 .levels li.hi .btn{background:var(--acc-d);border-color:var(--acc-d);color:#fff}
 .levels li.hi .btn:hover{color:var(--night)}
+
+/* planner: phone layout */
+.opts .ico,.plan__bar{display:none}
+@media(max-width:760px){
+  .plan{padding:20px 16px}
+  .plan__m{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;row-gap:8px;margin-bottom:22px}
+  .plan__m button{min-height:44px;font-size:14px;font-weight:600;color:var(--acc-d)}
+  #pBack{grid-column:1;grid-row:1;text-align:left}
+  #stepN{grid-column:2;grid-row:1;text-align:center;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+  #pNext{grid-column:3;grid-row:1;text-align:right}
+  .plan__bar{display:block;grid-column:1/-1;height:4px;border-radius:4px;background:var(--tint);overflow:hidden}
+  .plan__bar i{display:block;height:100%;width:25%;background:var(--acc);transition:width .35s}
+  .plan fieldset{padding:0;margin:0;min-width:0}
+  .plan legend{font-size:1.3rem;line-height:1.3;margin-bottom:16px}
+  .opts{display:grid;grid-template-columns:1fr;gap:10px}
+  .opts span{position:relative;min-height:56px;padding:10px 46px 10px 16px;font-size:16px;font-weight:500;line-height:1.3;border-width:1.5px}
+  .opts span::after{content:"";position:absolute;right:16px;top:50%;width:20px;height:20px;margin-top:-10px;border:1.5px solid var(--line);border-radius:50%}
+  .opts input:checked+span::after{border:6px solid var(--acc)}
+  fieldset:first-of-type .opts{grid-template-columns:1fr 1fr}
+  fieldset:first-of-type .opts span{height:100%;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;min-height:108px;padding:16px 14px}
+  fieldset:first-of-type .opts span::after{top:16px;right:14px;margin:0}
+  .opts .ico{display:block;width:28px;height:28px;stroke:var(--acc-d)}
+  .opts input:checked+span .ico{stroke:var(--acc-on-d)}
+  .plan .btns{display:none;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .plan.has .btns{display:flex}
+}
