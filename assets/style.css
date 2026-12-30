@@ -816,3 +816,6 @@ h3{font-weight:600;letter-spacing:-.012em}
 .jn__cta{margin-top:44px}
 @media(max-width:1020px){.jn{grid-template-columns:1fr 1fr}.jn__node::before{display:none}}
 @media(max-width:600px){.jn{grid-template-columns:1fr}.jn__node{height:36px}}
+
+/* one fixed hero: visible at once, no fade-in */
+.hero--one .slide.on{animation:none}

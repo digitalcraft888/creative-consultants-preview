@@ -1,6 +1,10 @@
 (function(){
   var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
   var WA='https://wa.me/919825164305?text=';
+  /* conversion events: sent only when analytics is switched on */
+  var track=function(name,extra){if(window.gtag)window.gtag('event',name,Object.assign({page_path:location.pathname},extra||{}))};
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+    if(h.indexOf('tel:')===0)track('click_call');else if(h.indexOf('wa.me/91')>-1)track('click_whatsapp');else if(h.indexOf('mailto:')===0)track('click_email')},true);
 
   var d=$('.drawer'),b=$('.burger');
   if(b){var open=function(o){d.classList.toggle('on',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
@@ -127,7 +131,7 @@
       btn.disabled=true;
       if(!/(^|\.)creativeconsultant\.co\.in$/.test(location.hostname))return ok(' (Preview: this message was not sent.)');
       fetch(form.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){r.ok&&j.ok!==false?ok():fail()})}).catch(fail)})}
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(r.ok&&j.ok!==false){track('generate_lead',{method:'form',space_type:data.type});ok()}else fail()})}).catch(fail)})}
 })();
 
 /* Escape closes the services menu until the pointer or focus leaves it */
