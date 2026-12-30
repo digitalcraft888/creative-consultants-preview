@@ -505,3 +505,57 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 }
 .visit .note{background:rgba(255,255,255,.62)}
 @media(max-width:760px){.slide{isolation:isolate}}
+
+/* icon components */
+.trust li .ico{flex:none}
+.faqside{position:sticky;top:112px}
+.help{border:var(--rule);background:var(--card);padding:24px;margin-top:28px}
+.help .ico,.note>.ico{width:30px;height:30px;margin-bottom:12px;color:var(--acc-d);display:block}
+.help h3{margin-bottom:6px}.help p{color:var(--mut);font-size:15px;margin-bottom:16px}
+.items{gap:0;border:var(--rule);background:var(--card)}
+.items li{border-top:0;border-right:var(--rule);border-bottom:var(--rule);margin:0 -1.5px -1.5px 0;padding:28px;position:relative}
+.items li::before{position:absolute;top:28px;right:24px;margin:0}
+.items li .ico{width:34px;height:34px;color:var(--acc-d);display:block;margin-bottom:18px}
+.feats{margin-top:28px;border-top:var(--rule)}
+.feats li{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.feats .ico{flex:none;width:30px;height:30px;color:var(--acc-d);margin-top:2px}
+.feats p{color:var(--mut);font-size:16px;margin-top:4px}
+.blue .steps h3 .ico{display:block;width:30px;height:30px;color:var(--acc-on-d);margin-bottom:12px}
+.ilist{display:grid;gap:12px;margin-top:8px}
+.ilist span{display:flex;gap:12px;align-items:flex-start}
+.ilist .ico,.foot li .ico{flex:none;width:19px;height:19px;color:var(--acc-d)}
+.foot li:has(.ico){display:flex;gap:10px;align-items:flex-start}
+.foot li .ico{color:var(--acc-on-d);margin-top:3px}
+@media(max-width:1020px){.faqside{position:static}}
+
+/* footer: the title block of the drawing set */
+.foot{padding:0 0 40px;border-top:6px solid var(--acc)}
+.foot__top{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;padding:52px 0;border-bottom:1px solid var(--line-d)}
+.foot__k{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-on-d);margin-bottom:8px}
+.foot__h{font:700 clamp(1.6rem,3vw,2.6rem)/1.1 var(--body);font-stretch:118%;text-transform:uppercase;color:#fff}
+.foot__btns{display:flex;gap:12px;flex-wrap:wrap}
+.foot .foot__btns .btn{background:var(--acc-d);border-color:var(--acc-d);color:#fff;text-decoration:none}
+.foot .foot__btns .btn--o{background:transparent;border-color:rgba(250,250,247,.6)}
+.foot .foot__btns .btn:hover{background:var(--on-d);border-color:var(--on-d);color:var(--night)}
+.foot__g{display:grid;grid-template-columns:1.35fr .9fr .8fr 1.5fr;gap:40px;padding:56px 0}
+.foot__links li{margin:0}
+.foot .foot__links a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-d);text-decoration:none}
+.foot .foot__links a::after{content:"\2192";color:var(--acc-on-d);opacity:0;transform:translateX(-6px);transition:.25s}
+.foot .foot__links a:hover{color:#fff;border-color:var(--acc-on-d)}
+.foot .foot__links a:hover::after,.foot .foot__links a:focus-visible::after{opacity:1;transform:none}
+.foot .foot__contact li{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.foot .foot__contact li .ico{width:38px;height:38px;padding:8px;border:1px solid var(--line-d);color:var(--acc-on-d);stroke:var(--acc-on-d);margin:0}
+.foot__contact b,.foot__tb b{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8E97B0;margin-bottom:2px}
+.foot__tb{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line-d);color:var(--on-d);font-size:14px}
+.foot__tb span{padding:14px 18px}.foot__tb span+span{border-left:1px solid var(--line-d)}
+@media(max-width:1020px){.foot__g{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  .foot{padding-bottom:96px}
+  .foot__top{padding:40px 0}.foot__btns,.foot__btns .btn{width:100%;justify-content:center}
+  .foot__g{gap:32px 24px;padding:40px 0}.foot__brand,.foot__contact{grid-column:1/-1}
+  .foot__tb{grid-template-columns:1fr 1fr}
+  .foot__tb span:nth-child(3){border-left:0}.foot__tb span:nth-child(n+3){border-top:1px solid var(--line-d)}
+}
+.foot__tb{background:var(--black)}
+.blue .steps h3 .ico{stroke:var(--acc-on-d)}
+.cta__box h2{font-size:clamp(1.45rem,2.5vw,2.2rem)}
