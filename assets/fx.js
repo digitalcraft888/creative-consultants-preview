@@ -75,7 +75,7 @@
     });
   }
   mount('.slide__tx, .phead__txt, .phead--plain, .visit',room);
-  mount('.art, main>section:only-child:not([class]):not(#enquiry)',room,{side:true});
+  mount('.art:not(.art--side), main>section:only-child:not([class]):not(#enquiry)',room,{side:true});
   mount('.blue, .cta__box',floor,{cubes:true});
   mount('.dark, .foot',floor);
   mount('.sand',floor,{tint:true});

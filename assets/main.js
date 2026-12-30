@@ -25,6 +25,21 @@
   var cols=$$('details.col');
   if(cols.length){var mq=matchMedia('(min-width:1021px)'),set=function(){cols.forEach(function(c,k){c.open=mq.matches||k===0})};set();mq.addEventListener('change',set)}
 
+  /* blog list: topic buttons and search */
+  var posts=$('#posts');
+  if(posts){var items=$$('.post',posts),none=$('.blog__none',posts),bq=$('#bq'),tags=$$('.side__tags button'),topic=new URLSearchParams(location.search).get('cat')||'';
+    var filter=function(){var words=bq.value.trim().toLowerCase().split(/\s+/),n=0;
+      items.forEach(function(c){var ok=(!topic||c.dataset.cat===topic)&&words.every(function(w){return c.dataset.words.indexOf(w)>-1});c.hidden=!ok;if(ok)n++});
+      posts.classList.toggle('filtered',!!(topic||bq.value.trim()));none.hidden=n>0;
+      tags.forEach(function(t){t.setAttribute('aria-pressed',t.dataset.cat===topic)})};
+    tags.forEach(function(t){t.onclick=function(){topic=t.dataset.cat;filter();if(matchMedia('(max-width:1020px)').matches)posts.scrollIntoView()}});
+    bq.addEventListener('input',filter);filter()}
+
+  /* article: mark the section being read */
+  var toc=$$('.side__toc a');
+  if(toc.length){var heads=toc.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),tick=function(){var k=0;heads.forEach(function(h,i){if(h.getBoundingClientRect().top<160)k=i});toc.forEach(function(a,i){a.classList.toggle('on',i===k)})};
+    addEventListener('scroll',tick,{passive:true});tick()}
+
   /* services menu: show the group being pointed at or focused */
   var grps=$$('.mega__grp');
   if(grps.length){var pick=function(g){grps.forEach(function(x){x.classList.toggle('on',x===g)})},wait;
