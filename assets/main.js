@@ -76,3 +76,9 @@
       fetch(form.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
         .then(function(r){return r.json().catch(function(){return {}}).then(function(j){r.ok&&j.ok!==false?ok():fail()})}).catch(fail)})}
 })();
+
+/* Escape closes the services menu until the pointer or focus leaves it */
+(function(){var d=document.querySelector('.nav__dd');if(!d)return;
+  addEventListener('keydown',function(e){if(e.key!=='Escape')return;d.classList.add('shut');if(d.contains(document.activeElement))document.activeElement.blur()});
+  ['mouseleave','focusin'].forEach(function(n){d.addEventListener(n,function(){d.classList.remove('shut')})});
+})();
