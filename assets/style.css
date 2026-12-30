@@ -763,18 +763,3 @@ h3{font-weight:600;letter-spacing:-.012em}
 .trust{background:var(--paper)}
 .trust li{padding:30px 20px;font-weight:400}
 .ico{stroke-width:1.15}
-.sheet figcaption span:first-child,.tblock{display:none}
-.sheet figcaption{justify-content:flex-end}
-
-/* home banner: the room runs edge to edge beside the words */
-@media(min-width:761px){
-  .slide{min-height:clamp(560px,calc(100vh - var(--nav) - 36px),780px)}
-  .slide .dwg{display:block;position:relative;padding:0}
-  .slide .dim{display:none}
-  .slide .pair{position:absolute;inset:0;gap:0;min-height:0}
-  .slide .sheet{position:relative;height:100%;padding:0;border:0;border-radius:0;box-shadow:none}
-  .slide .sheet div{position:absolute;inset:0;border-radius:0;min-height:0}
-  .slide .sheet figcaption{position:absolute;right:96px;bottom:26px;z-index:2;padding:8px 12px;border-radius:var(--r-s);background:rgba(255,255,255,.9);font-size:10.5px}
-}
-@media(min-width:1021px){.slide{grid-template-columns:1fr 1.35fr}.slide__tx{border-right:0;padding-left:max(var(--gut),calc((100vw - var(--max)) / 2 + var(--gut)))}}
-@media(min-width:1021px){.hero .dots{justify-content:flex-start;right:auto;left:max(var(--gut),calc((100vw - var(--max)) / 2 + var(--gut)));bottom:30px}}
