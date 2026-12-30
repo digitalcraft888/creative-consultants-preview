@@ -25,6 +25,15 @@
   var cols=$$('details.col');
   if(cols.length){var mq=matchMedia('(min-width:1021px)'),set=function(){cols.forEach(function(c,k){c.open=mq.matches||k===0})};set();mq.addEventListener('change',set)}
 
+  /* services menu: show the group being pointed at or focused */
+  var grps=$$('.mega__grp');
+  if(grps.length){var pick=function(g){grps.forEach(function(x){x.classList.toggle('on',x===g)})},wait;
+    grps.forEach(function(g){var tab=$('.mega__tab',g);
+      tab.addEventListener('mouseenter',function(){clearTimeout(wait);wait=setTimeout(function(){pick(g)},90)});
+      tab.addEventListener('mouseleave',function(){clearTimeout(wait)});
+      tab.addEventListener('focus',function(){pick(g)})});
+    var cur=$('.mega a[aria-current]');if(cur)pick(cur.closest('.mega__grp'))}
+
   /* blog share: use the address the reader is on */
   var shares=$$('.share');
   if(shares.length){var url=location.href.split('#')[0],title=$('h1').textContent,u=encodeURIComponent(url),tt=encodeURIComponent(title),
