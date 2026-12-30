@@ -1,4 +1,5 @@
-/* Line-drawn 3D backgrounds: a wireframe room on light headers, a perspective floor on blueprint panels. */
+/* Line-drawn 3D backgrounds, one system on every page:
+   a wireframe room behind each page's opening heading, a perspective floor along the foot of each tinted or dark band. */
 (function(){
   if(!window.HTMLCanvasElement||!window.IntersectionObserver)return;
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches, mx=0, my=0;
@@ -24,7 +25,7 @@
   function room(c,w,h,t,o){
     var age=still?1:Math.min(1,(t-o.born)/2600), yaw=.72+(still?0:Math.sin(t/5200)*.12+mx*.35), pit=.5+(still?0:my*.12);
     var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
-    var s=Math.min(w,h*1.15)/10, ox=w*(w>560?.66:.6), oy=h*(w>560?.76:.82), left=Math.ceil(age*LEN);
+    var s=Math.min(w,h*1.15)/10, ox=w*(o.side&&w>900?.9:w>560?.66:.6), oy=h*(w>560?.76:.82), left=Math.ceil(age*LEN);
     function pr(p){
       var x=p[0]*cy+p[2]*sy, z=-p[0]*sy+p[2]*cy, y=p[1]-1.2;
       var y2=y*cp-z*sp, z2=y*sp+z*cp, f=14/(14+z2);
@@ -41,11 +42,14 @@
   }
 
   function floor(c,w,h,t,o){
-    var hz=h*.42, vx=w/2+(still?0:mx*70), run=still?0:(t/2400)%1, i;
+    var fh=Math.min(h*.6,320), hz=h-fh, vx=w/2+(still?0:mx*70), run=still?0:(t/2400)%1, i;
+    var rgb=o.tint?'27,48,110':'255,255,255', k=o.tint?.62:1;
     c.lineWidth=1;
-    for(i=-14;i<=14;i++){c.strokeStyle='rgba(255,255,255,.14)';c.beginPath();c.moveTo(vx+i*w*.012,hz);c.lineTo(vx+i*w*.16,h);c.stroke()}
-    for(i=0;i<12;i++){var d=(i+run)/12,y=hz+(h-hz)*d*d;c.strokeStyle='rgba(255,255,255,'+(.03+d*.17)+')';c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}
-    if(w<760)return;
+    var fade=c.createLinearGradient(0,hz,0,h);fade.addColorStop(0,'rgba('+rgb+',0)');fade.addColorStop(1,'rgba('+rgb+','+.16*k+')');
+    c.strokeStyle=fade;
+    for(i=-14;i<=14;i++){c.beginPath();c.moveTo(vx+i*w*.012,hz);c.lineTo(vx+i*w*.16,h);c.stroke()}
+    for(i=0;i<12;i++){var d=(i+run)/12,y=hz+fh*d*d;c.strokeStyle='rgba('+rgb+','+d*.18*k+')';c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}
+    if(w<760||!o.cubes)return;
     var mid=o.el.classList.contains('cta__box');
     cube(c,w*(mid?.09:.76),h*(mid?.26:.17),Math.min(40,w*.04),still?.6:t/3800);
     cube(c,w*.92,h*(mid?.34:.24),Math.min(28,w*.03),still?2:-t/3000);
@@ -62,19 +66,24 @@
   }
 
   var items=[];
-  function mount(sel,draw){
+  function mount(sel,draw,opt){
     [].forEach.call(document.querySelectorAll(sel),function(el){
       var cv=document.createElement('canvas');cv.className='fx';cv.setAttribute('aria-hidden','true');el.classList.add('has-fx');el.insertBefore(cv,el.firstChild);
-      items.push({el:el,cv:cv,c:cv.getContext('2d'),draw:draw,seen:false,born:null,slide:el.closest('.slide')});
+      var o={el:el,cv:cv,c:cv.getContext('2d'),draw:draw,seen:false,born:null,slide:el.closest('.slide')};
+      for(var k in opt)o[k]=opt[k];
+      items.push(o);
     });
   }
-  mount('.slide__tx, .phead__txt, .phead--plain',room);
-  mount('.blue, .cta__box',floor);
+  mount('.slide__tx, .phead__txt, .phead--plain, .visit',room);
+  mount('.art, main>section:only-child:not([class]):not(#enquiry)',room,{side:true});
+  mount('.blue, .cta__box',floor,{cubes:true});
+  mount('.dark, .foot',floor);
+  mount('.sand',floor,{tint:true});
   if(!items.length)return;
 
   function paint(o,t){
     if(!o.seen||(o.slide&&!o.slide.classList.contains('on'))){o.born=null;return}
-    var w=o.el.clientWidth,h=o.el.clientHeight,r=Math.min(devicePixelRatio||1,2);
+    var w=o.cv.clientWidth,h=o.cv.clientHeight,r=Math.min(devicePixelRatio||1,2);
     if(!w||!h)return;
     if(o.cv.width!==Math.round(w*r)||o.cv.height!==Math.round(h*r)){o.cv.width=Math.round(w*r);o.cv.height=Math.round(h*r)}
     if(o.born===null)o.born=t;
@@ -87,7 +96,7 @@
     if(!still&&items.some(function(o){return o.seen}))raf=requestAnimationFrame(loop);
   }
   function wake(){if(!raf){last=0;raf=requestAnimationFrame(loop)}}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){items.forEach(function(o){if(o.el===e.target)o.seen=e.isIntersecting})});wake()});
-  items.forEach(function(o){io.observe(o.el)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){items.forEach(function(o){if(o.cv===e.target)o.seen=e.isIntersecting})});wake()});
+  items.forEach(function(o){io.observe(o.cv)});
   addEventListener('resize',wake,{passive:true});
 })();
