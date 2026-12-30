@@ -7,8 +7,11 @@
     if(h.indexOf('tel:')===0)track('click_call');else if(h.indexOf('wa.me/91')>-1)track('click_whatsapp');else if(h.indexOf('mailto:')===0)track('click_email')},true);
 
   var d=$('.drawer'),b=$('.burger');
-  if(b){var open=function(o){d.classList.toggle('on',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+  if(b){var open=function(o){var was=d.classList.contains('on');d.classList.toggle('on',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';
+      if(o)setTimeout(function(){$('.x',d).focus({preventScroll:true})},60);else if(was)b.focus({preventScroll:true})};
     b.onclick=function(){open(true)};$('.x',d).onclick=function(){open(false)};
+    d.addEventListener('click',function(e){if(e.target===d)open(false)});
+    matchMedia('(min-width:1021px)').addEventListener('change',function(m){if(m.matches)open(false)});
     $$('a',d).forEach(function(a){a.addEventListener('click',function(){open(false)})});
     addEventListener('keydown',function(e){if(e.key==='Escape')open(false)})}
 
