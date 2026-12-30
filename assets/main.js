@@ -25,6 +25,9 @@
   var cols=$$('details.col');
   if(cols.length){var mq=matchMedia('(min-width:1021px)'),set=function(){cols.forEach(function(c,k){c.open=mq.matches||k===0})};set();mq.addEventListener('change',set)}
 
+  /* footer social icons without a link yet stay put */
+  $$('.foot__social a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+
   /* blog list: topic buttons and search */
   var posts=$('#posts');
   if(posts){var items=$$('.post',posts),none=$('.blog__none',posts),bq=$('#bq'),tags=$$('.side__tags button'),topic=new URLSearchParams(location.search).get('cat')||'';
