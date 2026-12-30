@@ -971,3 +971,7 @@ a.link[href*="wa.me"]:hover{color:#1F7A46}
 .ideas-band .ideas p{color:var(--mut)}
 
 .foot__tb .yr{font-style:normal}
+
+/* hero pair: keep the arched headboard in view; both stages share one crop */
+.hero--one .sheet img{object-position:64% 50%}
+@media(max-width:760px){.hero--one .sheet>div{min-height:0;height:auto;flex:none;aspect-ratio:4/5}}
