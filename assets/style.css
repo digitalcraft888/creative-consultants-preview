@@ -678,3 +678,74 @@ canvas.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 /* keep header labels on one line on narrower laptops */
 .nav__links a,.nav__dd>a,.nav .btn{white-space:nowrap}
 @media(min-width:1021px) and (max-width:1120px){.nav__links{gap:18px}.nav .logo{padding-right:18px}}
+
+/* ===== premium layer: the drawing-sheet idea with finer lines, calmer type and more air ===== */
+:root{--rule:1px solid rgba(20,33,61,.14);--line:rgba(20,33,61,.13);--r:10px;--r-s:5px;--lift:0 24px 48px -28px rgba(20,33,61,.38)}
+
+/* type: sentence case headings, capitals kept for small labels only */
+h1,h2,h3{text-transform:none;font-weight:600;font-stretch:108%;letter-spacing:-.022em}
+h1{font-size:clamp(2.2rem,4.2vw,3.85rem);line-height:1.06}
+h2{font-size:clamp(1.75rem,3vw,2.7rem);line-height:1.12}
+h3{font-size:1.18rem;letter-spacing:-.01em}
+.slide h1,.slide .h1{font:600 clamp(2.3rem,4.3vw,4.1rem)/1.04 var(--body);font-stretch:108%;text-transform:none;letter-spacing:-.028em}
+.col>summary,.plan legend,.flow,.note b{text-transform:none;font-stretch:108%;letter-spacing:-.01em}
+.post h2{font-size:1.32rem}
+.foot__h{text-transform:none;font-stretch:108%;letter-spacing:-.022em}
+
+/* header */
+.nav{transition:box-shadow .3s}
+.nav.up{box-shadow:0 12px 30px -20px rgba(20,33,61,.35)}
+.nav .btn{align-self:center;height:48px;padding:0 24px;border-radius:var(--r-s)}
+.btn{border-radius:var(--r-s);border-width:1px}
+.btn i::before{display:inline-block;transition:translate .25s}
+.btn:hover i::before{translate:4px 0}
+.btn--o{border-color:rgba(20,33,61,.35)}
+
+/* images: clean, edge to edge */
+.ph{border:0;padding:0;border-radius:var(--r);background:var(--tint)}
+.ph em{left:14px;bottom:14px;border:0;border-radius:var(--r-s);background:rgba(255,255,255,.9);backdrop-filter:blur(6px)}
+.phead .ph{border:0;padding:0;border-radius:0}
+.phead .ph em{left:20px;bottom:20px}
+@media(min-width:761px){.phead .ph img{inset:0;width:100%;height:100%}}
+
+/* cards and panels */
+.card{transition:translate .35s}
+.card .ph{transition:box-shadow .35s}
+a.card:hover,button.card:hover{translate:0 -5px}
+a.card:hover .ph,button.card:hover .ph{box-shadow:var(--lift)}
+.note,.form,.col,.plan,.items,.tiles,.sheet,.tblock,.side__box,.side__cta,.plans>li,.cta__box{border-radius:var(--r)}
+.items,.tiles,.tblock{overflow:hidden}
+.note{border-left:3px solid var(--acc)}
+.tiles{background:var(--line);gap:1px}
+.items li{margin:0 -1px -1px 0}
+.items li,.tiles>div{transition:background .3s}
+.items li:hover,.tiles>div:hover{background:var(--paper)}
+.sheet{padding:8px;box-shadow:var(--lift)}
+.sheet div{border-radius:var(--r-s);overflow:hidden}
+.plans>li{overflow:hidden}
+.plans .ph{border-radius:var(--r-s)}
+.plans>li:hover,.plans>li:focus-within{box-shadow:var(--lift);transform:translateY(-6px)}
+.side__tags button,.side__search input,.side__cta .btn,.f input,.f select,.f textarea,.chips a,.filters button,.opts span,.foot__social a{border-radius:var(--r-s)}
+.side__tags button,.chips a,.filters button,.opts span{border-color:rgba(20,33,61,.24)}
+.faq,.faq details{border-color:rgba(20,33,61,.16)}
+.post--feat{border-bottom:var(--rule)}
+
+/* closing call to action */
+.cta__box{border:0;box-shadow:var(--lift)}
+.cta__box::before{border:1px solid rgba(255,255,255,.14);border-radius:6px}
+body:has(main>.cta:last-child) .foot__top{display:none}
+
+/* plain three-up points become numbered columns */
+.grid.g3:has(>div:not(.card):not(.ph)){counter-reset:pt;gap:32px}
+.grid.g3>div:not(.card):not(.ph){counter-increment:pt;border-top:1px solid rgba(20,33,61,.2);padding-top:24px}
+.grid.g3>div:not(.card):not(.ph)::before{content:"0" counter(pt);display:block;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--acc-d);margin-bottom:14px}
+.grid.g3>div:not(.card):not(.ph) p{margin-top:10px;color:var(--mut);font-size:16px}
+
+/* more air on large screens */
+@media(min-width:1021px){section{padding:116px 0}.head{margin-bottom:56px}.hero,.trust{padding-top:0}.phead{padding:0}.phead--plain{padding:88px 0 80px}.bloglist{padding:72px 0 116px}.cta{padding:24px 0 104px}.sand+.cta{padding-top:104px}}
+
+/* gentle entrance as sections arrive */
+.rv{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;translate:0 0}
+.plans ul a{border-radius:var(--r-s);border-color:rgba(20,33,61,.2)}
+.nav .mega .mega__tab{white-space:normal}

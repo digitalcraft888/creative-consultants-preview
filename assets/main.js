@@ -25,6 +25,17 @@
   var cols=$$('details.col');
   if(cols.length){var mq=matchMedia('(min-width:1021px)'),set=function(){cols.forEach(function(c,k){c.open=mq.matches||k===0})};set();mq.addEventListener('change',set)}
 
+  /* header shadow once the page moves */
+  var bar=$('.nav');
+  if(bar){var up=function(){bar.classList.toggle('up',scrollY>8)};addEventListener('scroll',up,{passive:true});up()}
+
+  /* sections ease in as they arrive; anything already on screen is left alone */
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting&&en.boundingClientRect.top>0)return;var el=en.target;io.unobserve(el);el.classList.add('in');setTimeout(function(){el.classList.remove('rv','in');el.style.transitionDelay=''},1200)})},{rootMargin:'0px 0px -6% 0px'});
+    $$('main section:not(.hero):not(.phead) .head, main .grid>*, main .split>*, main .items>li, main .steps>li, main .tiles>div, main .plans>li').forEach(function(el){
+      if(el.getBoundingClientRect().top<innerHeight)return;
+      var i=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(i%4)*80+'ms';el.classList.add('rv');io.observe(el)})}
+
   /* footer social icons without a link yet stay put */
   $$('.foot__social a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
 
