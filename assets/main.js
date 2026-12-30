@@ -235,3 +235,6 @@ var p=new URLSearchParams(location.search);['type','budget','start'].forEach(fun
 (function(){var v=[].slice.call(document.querySelectorAll('video.vid'));if(!v.length)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.forEach(function(x){x.removeAttribute('autoplay');x.pause();x.controls=true});return}
 if(!('IntersectionObserver'in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p)p.catch(function(){})}else e.target.pause()})},{threshold:.2});v.forEach(function(x){o.observe(x)})})();
+
+/* Services mega menu: Escape closes it */
+(function(){var w=document.querySelector('.mgw');if(!w)return;addEventListener('keydown',function(e){if(e.key==='Escape'){w.classList.add('shut');if(w.contains(document.activeElement))document.activeElement.blur()}});w.addEventListener('mouseleave',function(){w.classList.remove('shut')});w.addEventListener('focusin',function(){w.classList.remove('shut')})})();
