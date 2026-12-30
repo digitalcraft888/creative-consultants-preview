@@ -1,5 +1,6 @@
 /* Line-drawn 3D backgrounds, one system on every page:
-   a wireframe room behind each page's opening heading, a perspective floor along the foot of each tinted or dark band. */
+   a wireframe room behind each page's opening heading, a perspective floor along the foot of each tinted or dark band,
+   and slowly turning wireframe furniture in the corners of each plain section. */
 (function(){
   if(!window.HTMLCanvasElement||!window.IntersectionObserver)return;
   var still=matchMedia('(prefers-reduced-motion:reduce)').matches, mx=0, my=0;
@@ -65,9 +66,44 @@
     for(i=0;i<8;i++)for(j=1;j<8;j*=2)if(!(i&j)){c.beginPath();c.moveTo(v[i][0],v[i][1]);c.lineTo(v[i|j][0],v[i|j][1]);c.stroke()}
   }
 
+  /* furniture models for plain sections: centred on 0,0,0, about two units across */
+  function model(parts){var m=[];parts(
+    function(x,y,z,W,H,D,a){var X=x+W,Y=y+H,Z=z+D;
+      m.push([[[x,y,z],[X,y,z],[X,y,Z],[x,y,Z],[x,y,z]],a],[[[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z],[x,Y,z]],a]);
+      [[x,z],[X,z],[X,Z],[x,Z]].forEach(function(q){m.push([[[q[0],y,q[1]],[q[0],Y,q[1]]],a])})},
+    function(pts,a){m.push([pts,a])});return m}
+  function ring(y,r){var p=[],i;for(i=0;i<=16;i++)p.push([Math.cos(i*Math.PI/8)*r,y,Math.sin(i*Math.PI/8)*r]);return p}
+  var MODELS=[
+    /* armchair */ model(function(b){b(-.7,-.35,-.6,1.4,.3,1.2);b(-.7,-.05,-.6,1.4,.95,.22,1);b(-.95,-.35,-.6,.25,.65,1.2);b(.7,-.35,-.6,.25,.65,1.2);
+      [[-.85,-.5],[.75,-.5],[-.85,.45],[.75,.45]].forEach(function(q){b(q[0],-.75,q[1],.1,.4,.1)})}),
+    /* pendant lamp */ model(function(b,l){var lo=ring(-.25,.85),hi=ring(.35,.32),i;l([[0,1.3,0],[0,.35,0]]);l(lo,1);l(hi,1);
+      for(i=0;i<16;i+=2)l([hi[i],lo[i]],1);l(ring(-.7,.55));l(ring(-1,.85));}),
+    /* wardrobe */ model(function(b,l){b(-.85,-1,-.4,1.7,2,.8);l([[-.28,-1,.4],[-.28,1,.4]]);l([[.28,-1,.4],[.28,1,.4]]);
+      l([[-.4,-.1,.4],[-.4,.25,.4]],1);l([[-.16,-.1,.4],[-.16,.25,.4]],1);l([[.4,-.1,.4],[.4,.25,.4]],1);b(-.85,.55,-.4,1.7,0,.8,1)}),
+    /* table and two stools */ model(function(b){b(-1,.1,-.6,2,.1,1.2,1);[[-.9,-.5],[.8,-.5],[-.9,.4],[.8,.4]].forEach(function(q){b(q[0],-.7,q[1],.1,.8,.1)});
+      b(-.55,-.3,.75,.45,.08,.45);b(-.55,-.7,.75,.08,.4,.08);b(-.18,-.7,1.1,.08,.4,.08);b(.2,.2,-.25,.3,.45,.3,1)})
+  ];
+  function furniture(c,w,h,t,o){
+    var small=w<760, side=Math.max(0,(w-1280)/2);
+    var r=small?24:Math.min(o.split?48:62,w*.043), edge=small?38:side+Math.max(84,w*.075);
+    function one(n,x,y,dir){
+      var m=MODELS[n%MODELS.length], yaw=.7*dir+(still?0:t/5200*dir+mx*.5), pit=.42+(still?0:my*.15);
+      y+=still?0:Math.sin(t/1700+n)*(small?3:7);
+      var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+      function pr(p){var X=p[0]*cy+p[2]*sy, Z=-p[0]*sy+p[2]*cy, Y=p[1]*cp-Z*sp, Z2=p[1]*sp+Z*cp, f=9/(9+Z2);return [x+X*r*f,y-Y*r*f]}
+      c.lineWidth=1;
+      for(var i=-3;i<=3;i++){c.strokeStyle='rgba(52,55,61,.12)';
+        [[[i*.5,-1.15,-1.5],[i*.5,-1.15,1.5]],[[-1.5,-1.15,i*.5],[1.5,-1.15,i*.5]]].forEach(function(l){var a=pr(l[0]),b=pr(l[1]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()})}
+      m.forEach(function(l){c.strokeStyle=l[1]?'rgba(224,70,31,.62)':'rgba(52,55,61,.38)';c.beginPath();
+        l[0].forEach(function(p,k){var a=pr(p);if(k)c.lineTo(a[0],a[1]);else c.moveTo(a[0],a[1])});c.stroke()});
+    }
+    one(o.n,w-edge,small?46:o.split?70:108,1);
+    if(!small&&o.both)one(o.n+1,edge,h-(o.split?72:112),-1);
+  }
+
   var items=[];
   function mount(sel,draw,opt){
-    [].forEach.call(document.querySelectorAll(sel),function(el){
+    [].forEach.call(typeof sel==='string'?document.querySelectorAll(sel):sel,function(el){
       var cv=document.createElement('canvas');cv.className='fx';cv.setAttribute('aria-hidden','true');el.classList.add('has-fx');el.insertBefore(cv,el.firstChild);
       var o={el:el,cv:cv,c:cv.getContext('2d'),draw:draw,seen:false,born:null,slide:el.closest('.slide')};
       for(var k in opt)o[k]=opt[k];
@@ -79,6 +115,8 @@
   mount('.blue, .cta__box',floor,{cubes:true});
   mount('.dark, .foot',floor);
   mount('.sand',floor,{tint:true});
+  [].filter.call(document.querySelectorAll('main>section'),function(s){return !s.getAttribute('class')&&!s.querySelector(':scope>canvas.fx')})
+    .forEach(function(s,i){mount([s],furniture,{n:i,both:!!s.querySelector('.head--c,.split,.whywrap,.faqwrap'),split:!!s.querySelector('.split,.whywrap,.faqwrap')});s.firstChild.classList.add('fx--obj')});
   if(!items.length)return;
 
   function paint(o,t){

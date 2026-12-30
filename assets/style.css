@@ -953,3 +953,7 @@ section div.chips a:hover{background:var(--night);color:var(--on-d)}
   .dr__foot .ico{width:19px;height:19px;stroke:currentColor}
 }
 @media(max-height:560px) and (max-width:1020px){.dr__foot .btn{display:none}}
+
+/* furniture drawings in plain sections */
+canvas.fx.fx--obj{opacity:.8}
+@media(max-width:760px){canvas.fx.fx--obj{opacity:.55}}
