@@ -957,3 +957,8 @@ section div.chips a:hover{background:var(--night);color:var(--on-d)}
 /* furniture drawings in plain sections */
 canvas.fx.fx--obj{opacity:.8}
 @media(max-width:760px){canvas.fx.fx--obj{opacity:.55}}
+
+/* WhatsApp actions keep WhatsApp green on hover */
+a.btn[href*="wa.me"]:hover,a.btn[href*="wa.me"]:focus-visible,.share a[href*="wa.me"]:hover,.mbar a[href*="wa.me"]:hover,.dr__foot>div a.w:hover{background:#1F7A46;border-color:#1F7A46;color:#fff}
+.wa:hover,.wa:focus-visible{background:#1F7A46;color:#fff}
+a.link[href*="wa.me"]:hover{color:#1F7A46}
